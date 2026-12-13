@@ -6,9 +6,14 @@ Next.js (App Router) + TypeScript (strict) + Tailwind CSS v4.
 
 ```bash
 pnpm install
-cp .env.example .env.local
+cp .env.example .env
+pnpm db:up        # starts PostgreSQL in Docker (needs Docker Desktop)
+pnpm db:generate  # create SQL migration from src/lib/db/schema.ts
+pnpm db:migrate   # apply migrations
 pnpm dev
 ```
+
+The app connects via `DATABASE_URL` (see `.env.example`). If the app itself runs in a container, use the DB service host (`db`) instead of `localhost`.
 
 ## Scripts
 
