@@ -1,9 +1,6 @@
 import * as z from "zod";
 
-const DOMAIN_REGEX = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/i;
-
-const emptyToUndefined = (value: unknown) =>
-  typeof value === "string" && value.trim() === "" ? undefined : value;
+import { DOMAIN_REGEX, emptyToUndefined } from "@/lib/zod-utils";
 
 export const createCompanySchema = z.object({
   name: z.string().trim().min(2, { error: "Name must be at least 2 characters long." }),

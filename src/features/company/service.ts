@@ -23,20 +23,6 @@ export interface CompanySummary {
   linkedinUrl: string | null;
 }
 
-function toCompanySummary(company: {
-  id: number;
-  name: string;
-  domain: string | null;
-  linkedinUrl: string | null;
-}): CompanySummary {
-  return {
-    id: company.id,
-    name: company.name,
-    domain: company.domain,
-    linkedinUrl: company.linkedinUrl,
-  };
-}
-
 export async function createCompany(
   input: CreateCompanyInput,
   createdBy: number,
@@ -84,7 +70,7 @@ export async function createCompany(
     throw new Error("Failed to create company.");
   }
 
-  return toCompanySummary(created);
+  return created;
 }
 
 export async function searchCompanies(input: SearchCompanyInput): Promise<CompanySummary[]> {
@@ -95,5 +81,5 @@ export async function searchCompanies(input: SearchCompanyInput): Promise<Compan
     limit: 20,
   });
 
-  return results.map(toCompanySummary);
+  return results;
 }
