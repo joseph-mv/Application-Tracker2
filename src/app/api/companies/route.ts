@@ -8,9 +8,9 @@ import {
   searchCompanies,
   searchCompanySchema,
 } from "@/features/company";
-import { apiError, apiSuccess } from "@/lib/api-response";
+import { apiError, apiSuccess, withErrorHandling } from "@/lib/api-response";
 
-export async function GET(request: Request) {
+export const GET = withErrorHandling(async (request: Request) => {
   const session = await getSession();
 
   if (!session) {
@@ -31,9 +31,9 @@ export async function GET(request: Request) {
 
   const companies = await searchCompanies(parsed.data);
   return apiSuccess({ companies });
-}
+});
 
-export async function POST(request: Request) {
+export const POST = withErrorHandling(async (request: Request) => {
   const session = await getSession();
 
   if (!session) {
@@ -61,4 +61,4 @@ export async function POST(request: Request) {
     }
     throw error;
   }
-}
+});

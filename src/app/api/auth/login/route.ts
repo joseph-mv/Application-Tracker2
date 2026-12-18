@@ -1,9 +1,9 @@
 import * as z from "zod";
 
 import { createSession, loginSchema, verifyCredentials } from "@/features/auth";
-import { apiError, apiSuccess } from "@/lib/api-response";
+import { apiError, apiSuccess, withErrorHandling } from "@/lib/api-response";
 
-export async function POST(request: Request) {
+export const POST = withErrorHandling(async (request: Request) => {
   const body = await request.json().catch(() => null);
   const parsed = loginSchema.safeParse(body);
 
@@ -25,4 +25,4 @@ export async function POST(request: Request) {
   await createSession(user);
 
   return apiSuccess({ user }, { status: 200 });
-}
+});

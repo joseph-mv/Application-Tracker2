@@ -1,8 +1,8 @@
 import { clearSession } from "@/features/auth";
-import { apiSuccess } from "@/lib/api-response";
+import { apiSuccess, withErrorHandling } from "@/lib/api-response";
 
-export async function POST() {
+export const POST = withErrorHandling(async () => {
   await clearSession();
 
   return apiSuccess({ loggedOut: true }, { status: 200 });
-}
+});

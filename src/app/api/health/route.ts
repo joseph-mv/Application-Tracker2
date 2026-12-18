@@ -1,9 +1,9 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/lib/db";
-import { apiError, apiSuccess } from "@/lib/api-response";
+import { apiError, apiSuccess, withErrorHandling } from "@/lib/api-response";
 
-export async function GET() {
+export const GET = withErrorHandling(async () => {
   const headers = { "Cache-Control": "no-store" };
   try {
     await db.execute(sql`select 1`);
@@ -11,4 +11,4 @@ export async function GET() {
   } catch {
     return apiError("SERVICE_UNAVAILABLE", "Database is unreachable.", { status: 503, headers });
   }
-}
+});
