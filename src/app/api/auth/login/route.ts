@@ -1,6 +1,6 @@
 import * as z from "zod";
 
-import { loginSchema, verifyCredentials } from "@/features/auth";
+import { createSession, loginSchema, verifyCredentials } from "@/features/auth";
 import { apiError, apiSuccess } from "@/lib/api-response";
 
 export async function POST(request: Request) {
@@ -21,6 +21,8 @@ export async function POST(request: Request) {
   if (!user) {
     return apiError("INVALID_CREDENTIALS", "Invalid email or password.", { status: 401 });
   }
+
+  await createSession(user);
 
   return apiSuccess({ user }, { status: 200 });
 }
