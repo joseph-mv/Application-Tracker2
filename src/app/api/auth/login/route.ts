@@ -1,18 +1,26 @@
+import * as z from "zod";
+
 import { loginSchema, verifyCredentials } from "@/features/auth";
+import { apiError, apiSuccess } from "@/lib/api-response";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const parsed = loginSchema.safeParse(body);
 
   if (!parsed.success) {
-    return Response.json({ errors: parsed.error.flatten().fieldErrors }, { status: 400 });
+    return apiError(
+      "VALIDATION_ERROR",
+      "Invalid input.",
+      { status: 400 },
+      z.flattenError(parsed.error).fieldErrors,
+    );
   }
 
   const user = await verifyCredentials(parsed.data);
 
   if (!user) {
-    return Response.json({ message: "Invalid email or password." }, { status: 401 });
+    return apiError("INVALID_CREDENTIALS", "Invalid email or password.", { status: 401 });
   }
 
-  return Response.json({ user }, { status: 200 });
+  return apiSuccess({ user }, { status: 200 });
 }
