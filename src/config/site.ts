@@ -1,4 +1,4 @@
 export const siteConfig = {
-  name: "Hyper Market",
-  description: "Hyper Market storefront",
+  name: "Application Tracker",
+  description: "Track job applications, resumes, and interview stages.",
 } as const;

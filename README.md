@@ -1,4 +1,4 @@
-# Hyper Market
+# Application Tracker
 
 Next.js (App Router) + TypeScript (strict) + Tailwind CSS v4.
 
@@ -36,6 +36,6 @@ The app connects via `DATABASE_URL` (see `.env.example`). If the app itself runs
 ## Production
 
 - Env vars are validated in `src/lib/env.ts` at build time; add new ones there and in `.env.example`.
-- `pnpm build` outputs a standalone server; `docker build -t hyper-market .` runs it as a non-root user.
+- `pnpm build` outputs a standalone server; `docker build -t application-tracker .` runs it as a non-root user.
 - Health check: `GET /api/health`.
 - CI (`.github/workflows/ci.yml`): lint, typecheck, format, test, build.

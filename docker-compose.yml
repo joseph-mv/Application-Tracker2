@@ -1,12 +1,12 @@
 services:
   db:
     image: postgres:17-alpine
-    container_name: hyper-market-db
+    container_name: application-tracker-db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-hyper}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hyper}
-      POSTGRES_DB: ${POSTGRES_DB:-hypermarket}
+      POSTGRES_USER: ${POSTGRES_USER:-tracker}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tracker}
+      POSTGRES_DB: ${POSTGRES_DB:-application_tracker}
     ports:
       - "5432:5432"
     volumes:

@@ -1,6 +1,6 @@
 # Architecture
 
-Hyper Market is a Next.js (App Router) storefront written in strict TypeScript and styled with Tailwind CSS v4.
+Application Tracker is a Next.js (App Router) app for tracking job applications, written in strict TypeScript and styled with Tailwind CSS v4.
 
 > This project uses a Next.js version with breaking changes. Before writing framework code, read the relevant guide in `node_modules/next/dist/docs/` (see [AGENTS.md](../AGENTS.md)).
 
@@ -66,6 +66,6 @@ Tailwind CSS v4 with `prettier-plugin-tailwindcss` for class ordering. Variants 
 ## Build and deployment
 
 - `pnpm build` produces a standalone server.
-- The `Dockerfile` builds an image that runs it as a non-root user: `docker build -t hyper-market .`
+- The `Dockerfile` builds an image that runs it as a non-root user: `docker build -t application-tracker .`
 - Health check endpoint: `GET /api/health`.
 - CI (`.github/workflows/ci.yml`) runs lint, typecheck, format check, tests, and build on every PR and push to `main`.
