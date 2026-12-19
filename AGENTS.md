@@ -44,3 +44,9 @@ Every API endpoint follows the layered pattern established by `src/features/comp
 5. **Client-side API** — `src/features/<feature>/api.ts`
    - Call endpoints through `apiRequest<T>(path, { method, body })` from `src/lib/api`, never raw `fetch`, so the shared timeout/interceptor/error-unwrapping behavior in `src/lib/api/client.ts` applies uniformly.
    - Return the unwrapped `data` shape (e.g. `.then((data) => data.user)`), not the raw success/error envelope.
+
+6. **Postman collection** — `postman/Application-Tracker.postman_collection.json`
+   - This is a single collection file covering every feature (one top-level folder per feature: `Auth`, `Companies`, `Job Posts`, ...). Do not create a separate collection file per feature.
+   - Whenever a route is added, changed, or removed, update this file in the same change so it never drifts from the implemented API.
+   - For each endpoint add a subfolder with one request per case the route handler actually distinguishes: success, validation error (400), not-found/conflict errors the service layer defines (404/409), and unauthorized (401) when the route checks `getSession()`.
+   - Use `{{baseUrl}}` for the host and set a request `description` noting any setup a case needs (e.g. "Run 'Login - Success' first", "replace the id with one that doesn't exist").
