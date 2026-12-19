@@ -26,7 +26,7 @@ export function LoginForm() {
   async function onSubmit(values: LoginInput) {
     try {
       await login(values);
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch (error) {
       if (error instanceof ApiRequestError) {
